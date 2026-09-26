@@ -1,0 +1,84 @@
+info:
+  name: Get All Assign Role
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/v1/assign-role"
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/assign-role"
+      method: GET
+      headers:
+        - name: Content-Type
+          value: application/json
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "user_roles": [
+                      {
+                          "id": 2,
+                          "user_id": 1,
+                          "role_id": 1,
+                          "user": {
+                              "id": 1,
+                              "name": "manager",
+                              "email": "",
+                              "phone": "0219919121",
+                              "photo": "https://sdnnwvwdefoxcpdwbmra.supabase.co/storage/v1/object/public/bwa-sayur/users/foto-removebg-preview_1753541864.png"
+                          },
+                          "role": {
+                              "id": 1,
+                              "name": "Manager",
+                              "count_users": 0
+                          }
+                      },
+                      {
+                          "id": 1,
+                          "user_id": 2,
+                          "role_id": 1,
+                          "user": {
+                              "id": 2,
+                              "name": "manager 2",
+                              "email": "",
+                              "phone": "0219919121",
+                              "photo": ""
+                          },
+                          "role": {
+                              "id": 1,
+                              "name": "Manager",
+                              "count_users": 0
+                          }
+                      }
+                  ],
+                  "pagination": {
+                      "current_page": 1,
+                      "total_pages": 1,
+                      "total_records": 2,
+                      "limit": 10,
+                      "has_next": false,
+                      "has_prev": false
+                  }
+              },
+              "message": "User roles retrieved successfully"
+          }

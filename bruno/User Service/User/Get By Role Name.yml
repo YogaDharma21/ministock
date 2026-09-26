@@ -1,0 +1,53 @@
+info:
+  name: Get By Role Name
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{base_url}}/api/v1/users/role/:roleName"
+  params:
+    - name: roleName
+      value: Keeper
+      type: path
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/users/role/:roleName"
+      method: GET
+      params:
+        - name: roleName
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": [
+                  {
+                      "id": 2,
+                      "name": "Andrew Matios",
+                      "email": "andrew@mail.com",
+                      "phone": "08671712121",
+                      "photo": "https://sdnnwvwdefoxcpdwbmra.supabase.co/storage/v1/object/public/bwa-sayur/users/photos-3_1754537680.png",
+                      "role_name": "Keeper"
+                  }
+              ],
+              "message": "User by role name retrieved successfully"
+          }

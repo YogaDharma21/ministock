@@ -1,0 +1,55 @@
+info:
+  name: Get Count Product By Warehouse Product
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{base_url}}/api/v1/warehouses/:id/detail/:product_id/total-stock"
+  params:
+    - name: id
+      value: "3"
+      type: path
+    - name: product_id
+      value: "4"
+      type: path
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/warehouses/:id/detail/:product_id/total-stock"
+      method: GET
+      params:
+        - name: id
+          value: ""
+          type: path
+        - name: product_id
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "id": 2,
+                  "product_id": 3,
+                  "stock": 100,
+                  "warehouse_id": 1
+              },
+              "message": "Warehouse product retrieved successfully"
+          }

@@ -1,0 +1,71 @@
+info:
+  name: Get Assign Role By ID
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{base_url}}/api/v1/assign-role/:userRoleID"
+  params:
+    - name: userRoleID
+      value: "1"
+      type: path
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/assign-role/:userRoleID"
+      method: GET
+      headers:
+        - name: Content-Type
+          value: application/json
+      params:
+        - name: userRoleID
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "id": 1,
+                  "user_id": 2,
+                  "role_id": 1,
+                  "User": {
+                      "ID": 2,
+                      "name": "manager 2",
+                      "email": "manager2@mail.com",
+                      "password": "$2a$14$UYaThtnqAjadWPSMj.rtoek2qN9B3Keb8gRjgEvg7cR8lf1DyxeC.",
+                      "photo": "",
+                      "phone": "0219919121",
+                      "Roles": null,
+                      "created_at": "2025-07-26T21:10:53.549972+07:00",
+                      "updated_at": "2025-07-26T21:10:53.549972+07:00"
+                  },
+                  "Role": {
+                      "id": 1,
+                      "name": "Manager",
+                      "created_at": "2025-07-21T13:35:03.820362+07:00",
+                      "updated_at": "2025-07-21T13:35:03.820362+07:00",
+                      "Users": null
+                  },
+                  "created_at": "0001-01-01T00:00:00Z",
+                  "updated_at": "2025-07-27T21:01:54.251555+07:00"
+              },
+              "message": "User role retrieved successfully"
+          }

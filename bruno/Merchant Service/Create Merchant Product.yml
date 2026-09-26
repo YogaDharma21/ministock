@@ -1,0 +1,56 @@
+info:
+  name: Create Merchant Product
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{base_url}}/api/v1/merchant-products"
+  body:
+    type: json
+    data: |-
+      {
+          "merchant_id": 1,
+          "product_id": 1,
+          "warehouse_id": 1,
+          "stock": 20
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/merchant-products"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "merchant_id": 1,
+              "product_id": 1,
+              "warehouse_id": 1,
+              "stock": 50
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Merchant product created successfully"
+          }

@@ -1,0 +1,68 @@
+info:
+  name: Login
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/api/v1/auth/login"
+  body:
+    type: json
+    data: |-
+      {
+          "email": "manager@warehouse.com",
+          "password": "manager123"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "var jsonData = res.getBody();\r
+
+        \r
+
+        token  = jsonData.data.token?? \"\";\r
+
+        \r
+
+        bru.setCollectionVar(\"access_token\", token);"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/auth/login"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "email": "manager@mail.com",
+              "password": "manager123"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJlbWFpbCI6Im1hbmFnZXJAbWFpbC5jb20iLCJyb2xlcyI6WyJNYW5hZ2VyIl0sImV4cCI6MCwiaXNzIjoiand0LXdhcmVob3VzZSIsImlhdCI6MTc1MzMzODAxM30.oUhjkOSBSmS8-1bFZj2tGFJ1O8dHKYV1YTfhQ_V9CcQ",
+                  "user": {
+                      "id": 1,
+                      "email": "manager@mail.com",
+                      "roles": "Manager"
+                  }
+              },
+              "message": "Login successful"
+          }

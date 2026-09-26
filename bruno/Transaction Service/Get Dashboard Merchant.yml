@@ -1,0 +1,80 @@
+info:
+  name: Get Dashboard Merchant
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{base_url}}/api/v1/dashboard/keeper/merchant/:merchant_id?user_id=5"
+  params:
+    - name: user_id
+      value: "5"
+      type: query
+    - name: merchant_id
+      value: "2"
+      type: path
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/dashboard/keeper/merchant/:merchant_id?user_id=5"
+      method: GET
+      params:
+        - name: user_id
+          value: "5"
+          type: query
+        - name: merchant_id
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "total_revenue": 0,
+                  "total_transactions": 0,
+                  "products_sold": 0,
+                  "merchant": {
+                      "id": 2,
+                      "name": "Toko Cemara",
+                      "total_revenue": 0,
+                      "total_transactions": 0,
+                      "products_sold": 0,
+                      "products": [
+                          {
+                              "id": 2,
+                              "merchant_id": 2,
+                              "product_id": 4,
+                              "product_name": "Smartwatch",
+                              "product_about": "Smartwatch adalah jam pintar yang dapat membantu dalam kegiatan sehari-hari kita. Dapat terkoneksi dengan handphone kita dan mengetahui langkah harian kita.",
+                              "product_photo": "https://sdnnwvwdefoxcpdwbmra.supabase.co/storage/v1/object/public/bwa-sayur/products/smartwatch_1754618022.png",
+                              "product_price": 120000,
+                              "product_category": "Homecare",
+                              "product_category_photo": "https://sdnnwvwdefoxcpdwbmra.supabase.co/storage/v1/object/public/bwa-sayur/categories/home-black_1754617890.svg",
+                              "stock": 5,
+                              "warehouse_id": 3,
+                              "warehouse_name": "Warehouse Cijantung",
+                              "warehouse_photo": "https://sdnnwvwdefoxcpdwbmra.supabase.co/storage/v1/object/public/bwa-sayur/warehouses/warehouse-5_1754618096.png",
+                              "warehouse_phone": "0219791281"
+                          }
+                      ]
+                  }
+              },
+              "message": "Dashboard data retrieved successfully",
+              "status": "success"
+          }

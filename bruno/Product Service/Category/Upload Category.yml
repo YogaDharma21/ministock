@@ -1,0 +1,56 @@
+info:
+  name: Upload Category
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{base_url}}/api/v1/upload/category-image"
+  body:
+    type: multipart-form
+    data:
+      - name: image
+        type: file
+        value:
+          - /Users/humamalamin/Downloads/struk-kedua.jpg
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/upload/category-image"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: multipart-form
+        data:
+          - name: image
+            type: file
+            value: []
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "url": "https://sdnnwvwdefoxcpdwbmra.supabase.co/storage/v1/object/public/bwa-sayur/categories/photos-3_1753685181.png",
+                  "path": "categories/photos-3_1753685181.png",
+                  "filename": "photos-3_1753685181.png"
+              },
+              "message": "Category image uploaded successfully"
+          }

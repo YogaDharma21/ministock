@@ -1,0 +1,55 @@
+info:
+  name: Create
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/v1/merchants"
+  body:
+    type: json
+    data: |-
+      {
+          "name": "merchant 1",
+          "address": "Jalan Panjang No.1",
+          "photo": "https://placehold.co.id/400x600",
+          "phone": "0869102101",
+          "keeper_id": 1
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/merchants"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "name": "merchant 1",
+              "address": "Jalan Panjang No.1",
+              "photo": "https://placehold.co.id/400x600",
+              "phone": "086910211",
+              "keeper_id": 2
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Merchant created successfully"
+          }

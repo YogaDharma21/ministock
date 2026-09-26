@@ -1,0 +1,78 @@
+info:
+  name: Get All Merchant Product
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{base_url}}/api/v1/merchant-products?merchant_id=1"
+  params:
+    - name: merchant_id
+      value: "1"
+      type: query
+    - name: product_id
+      value: "1"
+      type: query
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/merchant-products?merchant_id=1&product_id=1"
+      method: GET
+      params:
+        - name: merchant_id
+          value: "1"
+          type: query
+        - name: product_id
+          value: "1"
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "merchant_products": [
+                      {
+                          "id": 1,
+                          "merchant_id": 1,
+                          "product_id": 1,
+                          "product_name": "Product 1",
+                          "product_about": "Ini adalah product pertama",
+                          "product_photo": "https://placehold.co/400",
+                          "product_price": 10000,
+                          "product_category": "Cosmetics",
+                          "product_category_photo": "https://placehold.co/600x400",
+                          "stock": 50,
+                          "warehouse_id": 1,
+                          "warehouse_name": "warehouse 1",
+                          "warehouse_photo": "https://placehold.co.id/400x500",
+                          "warehouse_phone": "09192189121"
+                      }
+                  ],
+                  "pagination": {
+                      "current_page": 1,
+                      "total_pages": 1,
+                      "total_records": 1,
+                      "limit": 10,
+                      "has_next": false,
+                      "has_prev": false
+                  }
+              },
+              "message": "Merchant products retrieved successfully"
+          }

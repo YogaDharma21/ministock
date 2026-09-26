@@ -1,0 +1,78 @@
+info:
+  name: Get Transaction By ID
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{base_url}}/api/v1/transactions/:id"
+  params:
+    - name: id
+      value: "2"
+      type: path
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Get Transactions
+    request:
+      url: "{{base_url}}/api/v1/transactions/:id"
+      method: GET
+      params:
+        - name: id
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "id": 2,
+                  "name": "Aldi taher",
+                  "phone": "086182912121",
+                  "email": "customer@example.com",
+                  "address": "Default Address",
+                  "sub_total": 24000,
+                  "tax_total": 2640,
+                  "grand_total": 26640,
+                  "merchant_id": 2,
+                  "merchant_name": "Merchant kedua",
+                  "payment_status": "pending",
+                  "payment_method": "qris",
+                  "transaction_code": "",
+                  "order_id": "ORDER_1758164457_2",
+                  "notes": "",
+                  "transaction_products": [
+                      {
+                          "id": 2,
+                          "product_id": 2,
+                          "product_name": "Keranjang",
+                          "product_photo": "https://sdnnwvwdefoxcpdwbmra.supabase.co/storage/v1/object/public/bwa-sayur/products/logo-notext_1757574100.png",
+                          "product_about": "Ini adalah keranjang terbaru",
+                          "quantity": 2,
+                          "price": 12000,
+                          "sub_total": 24000,
+                          "transaction_id": 2,
+                          "category": {
+                              "id": 1,
+                              "name": "perkakas",
+                              "photo": "https://sdnnwvwdefoxcpdwbmra.supabase.co/storage/v1/object/public/bwa-sayur/categories/printer_1757576488.png"
+                          }
+                      }
+                  ]
+              },
+              "message": "Transaction fetched successfully"
+          }

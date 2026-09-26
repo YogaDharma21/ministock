@@ -1,0 +1,56 @@
+info:
+  name: Create Assign User Role
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/v1/assign-role"
+  body:
+    type: json
+    data: |-
+      {
+          "user_id": 2,
+          "role_id": 2
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/assign-role"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "user_id": 2,
+              "role_id": 1
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "email": "manager2@mail.com",
+                  "name": "manager 2"
+              },
+              "message": "User created successfully"
+          }

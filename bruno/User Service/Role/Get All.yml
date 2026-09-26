@@ -1,0 +1,47 @@
+info:
+  name: Get All
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/api/v1/roles"
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/roles"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": [
+                  {
+                      "id": 1,
+                      "name": "Manager",
+                      "count_users": 1
+                  },
+                  {
+                      "id": 2,
+                      "name": "Keeper",
+                      "count_users": 0
+                  }
+              ],
+              "message": "Roles fetched successfully"
+          }

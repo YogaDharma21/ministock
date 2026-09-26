@@ -1,0 +1,63 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/v1/merchants/:id"
+  params:
+    - name: id
+      value: "1"
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+          "name": "merchant 1",
+          "address": "Jalan Panjang No.11",
+          "photo": "https://sdnnwvwdefoxcpdwbmra.supabase.co/storage/v1/object/public/bwa-sayur/merchants/merchant-1_1755787330.png",
+          "phone": "086910211",
+          "keeper_id": 2
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/merchants/:id"
+      method: PUT
+      params:
+        - name: id
+          value: "1"
+          type: path
+      body:
+        type: json
+        data: |-
+          {
+              "name": "merchant 1",
+              "address": "Jalan Panjang No.11",
+              "photo": "https://placehold.co.id/400x600",
+              "phone": "086910211",
+              "keeper_id": 2
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Merchant updated successfully"
+          }

@@ -1,0 +1,55 @@
+info:
+  name: Get All
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/api/v1/warehouses"
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/warehouses"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "warehouses": [
+                      {
+                          "id": 1,
+                          "name": "warehouse 1",
+                          "address": "",
+                          "photo": "https://placehold.co.id/400x500",
+                          "phone": "09192189121",
+                          "count_product": 0
+                      }
+                  ],
+                  "pagination": {
+                      "current_page": 1,
+                      "total_pages": 1,
+                      "total_records": 1,
+                      "limit": 10,
+                      "has_next": false,
+                      "has_prev": false
+                  }
+              },
+              "message": "Warehouses retrieved successfully"
+          }

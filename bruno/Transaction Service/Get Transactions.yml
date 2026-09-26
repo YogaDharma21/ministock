@@ -1,0 +1,82 @@
+info:
+  name: Get Transactions
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/v1/transactions?merchant_id=1&limit=1"
+  params:
+    - name: merchant_id
+      value: "1"
+      type: query
+    - name: limit
+      value: "1"
+      type: query
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Get Transactions
+    request:
+      url: "{{base_url}}/api/v1/transactions"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "transactions": [
+                      {
+                          "id": 6,
+                          "order_id": "",
+                          "payment_token": "",
+                          "expired_at": null,
+                          "notes": ""
+                      },
+                      {
+                          "id": 3,
+                          "order_id": "",
+                          "payment_token": "",
+                          "expired_at": null,
+                          "notes": ""
+                      },
+                      {
+                          "id": 2,
+                          "order_id": "",
+                          "payment_token": "",
+                          "expired_at": null,
+                          "notes": ""
+                      },
+                      {
+                          "id": 1,
+                          "order_id": "",
+                          "payment_token": "",
+                          "expired_at": null,
+                          "notes": ""
+                      }
+                  ],
+                  "pagination": {
+                      "current_page": 1,
+                      "total_pages": 1,
+                      "total_records": 4,
+                      "limit": 10,
+                      "has_next": false,
+                      "has_prev": false
+                  }
+              },
+              "message": "Transactions retrieved successfully"
+          }

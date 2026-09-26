@@ -1,0 +1,60 @@
+info:
+  name: Upload Photo Merchant
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{base_url}}/api/v1/upload-merchant"
+  body:
+    type: multipart-form
+    data:
+      - name: image
+        type: file
+        value:
+          - /Users/humamalamin/Documents/personal/BWA Class/Monday-Warehouse-Management-main/src/assets/images/thumbnails/merchant-1.png
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/upload-merchant"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "merchant_id": 1,
+              "product_id": 1,
+              "warehouse_id": 1,
+              "stock": 50
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "url": "https://sdnnwvwdefoxcpdwbmra.supabase.co/storage/v1/object/public/bwa-sayur/merchants/photos-6_1753857815.png",
+                  "filename": "photos-6_1753857815.png",
+                  "size": 59557,
+                  "type": "image/png"
+              },
+              "message": "File uploaded successfully"
+          }

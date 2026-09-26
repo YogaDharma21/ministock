@@ -1,0 +1,53 @@
+info:
+  name: Get Warehouse By Product ID
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{base_url}}/api/v1/warehouses/products/:product_id/warehouse"
+  params:
+    - name: product_id
+      value: "1"
+      type: path
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/warehouses/products/:product_id/warehouse"
+      method: GET
+      params:
+        - name: product_id
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": [
+                  {
+                      "id": 1,
+                      "name": "warehouse 1",
+                      "address": "",
+                      "photo": "",
+                      "phone": "",
+                      "count_product": 0
+                  }
+              ],
+              "message": "Warehouse product retrieved successfully"
+          }

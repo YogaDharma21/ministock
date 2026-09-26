@@ -1,0 +1,73 @@
+info:
+  name: Create
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/api/v1/transactions"
+  body:
+    type: json
+    data: |-
+      {
+          "name": "aldi",
+          "phone": "086818212091",
+          "email": "keeper@example.com",
+          "address": "Jalan Panjang banget as",
+          "merchant_id": 1,
+          "products": [
+              {
+                  "product_id": 1,
+                  "quantity": 2,
+                  "price": 12000
+              }
+          ]
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/transactions"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "name": "aldi",
+              "phone": "09109291021",
+              "email": "aldi@mail.com",
+              "address": "jalan panjang",
+              "merchant_id": 1,
+              "products": [
+                  {
+                      "product_id": 1,
+                      "quantity": 1,
+                      "price": 120000
+                  }
+              ]
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "order_id": "ORDER_1754233793_1",
+                  "payment_token": "32c33f5e-37f4-4b9a-8268-4bbe4a0476d4"
+              },
+              "message": "Transaction created successfully"
+          }

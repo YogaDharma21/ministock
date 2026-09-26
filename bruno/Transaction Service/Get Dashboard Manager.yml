@@ -1,0 +1,51 @@
+info:
+  name: Get Dashboard Manager
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{base_url}}/api/v1/dashboard/manager?user_id=1"
+  params:
+    - name: user_id
+      value: "1"
+      type: query
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Get Transactions
+    request:
+      url: "{{base_url}}/api/v1/dashboard/manager?user_id=1"
+      method: GET
+      params:
+        - name: user_id
+          value: "1"
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "total_revenue": 0,
+                  "total_transactions": 0,
+                  "products_sold": 5,
+                  "total_merchants": 1,
+                  "total_keepers": 1
+              },
+              "message": "Dashboard data retrieved successfully",
+              "status": "success"
+          }

@@ -1,0 +1,56 @@
+info:
+  name: Upload Photo User
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{base_url}}/api/v1/users/upload/photo"
+  body:
+    type: multipart-form
+    data:
+      - name: image
+        type: file
+        value:
+          - /Users/humamalamin/Documents/personal/foto-removebg-preview.png
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/users/upload/photo"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: multipart-form
+        data:
+          - name: image
+            type: file
+            value: []
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "url": "https://sdnnwvwdefoxcpdwbmra.supabase.co/storage/v1/object/public/bwa-sayur/users/foto-removebg-preview_1753541864.png",
+                  "path": "users/foto-removebg-preview_1753541864.png",
+                  "filename": "foto-removebg-preview_1753541864.png"
+              },
+              "message": "Photo uploaded successfully"
+          }

@@ -1,0 +1,57 @@
+info:
+  name: Get Detail Product
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{base_url}}/api/v1/warehouse-products/:id"
+  params:
+    - name: id
+      value: "1"
+      type: path
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/warehouse-products/:id/detail/:product_id"
+      method: GET
+      params:
+        - name: id
+          value: ""
+          type: path
+        - name: product_id
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "id": 1,
+                  "product_id": 1,
+                  "product_name": "Product 1",
+                  "product_photo": "https://placehold.co/400",
+                  "product_price": 10000,
+                  "stock": 100,
+                  "warehouse_name": "warehouse 1",
+                  "warehouse_photo": "https://placehold.co.id/400x500",
+                  "warehouse_phone": "09192189121"
+              },
+              "message": "Warehouse product retrieved successfully"
+          }

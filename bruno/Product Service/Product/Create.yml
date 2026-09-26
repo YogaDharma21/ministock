@@ -1,0 +1,61 @@
+info:
+  name: Create
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/v1/products"
+  body:
+    type: json
+    data: |-
+      {
+          "name": "Product 1",
+          "about": "Ini adalah product baru",
+          "price": 12000,
+          "category_id": 1,
+          "thumbnail": "https://placehold.co/600x400",
+          "is_popular": true,
+          "barcode": "123456789"
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/products"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "name": "Product 1",
+              "about": "Ini adalah product baru",
+              "price": 12000,
+              "category_id": 1,
+              "thumbnail": "https://placehold.co/600x400",
+              "is_popular": true
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Product created successfully"
+          }

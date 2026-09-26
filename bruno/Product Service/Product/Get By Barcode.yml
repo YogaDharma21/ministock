@@ -1,0 +1,59 @@
+info:
+  name: Get By Barcode
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/v1/products/barcode/:barcode"
+  params:
+    - name: barcode
+      value: "123456789"
+      type: path
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/products/barcode/:barcode"
+      method: GET
+      params:
+        - name: barcode
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "id": 4,
+                  "name": "Lipstick",
+                  "barcode": "12312121i",
+                  "about": "Ini adalah product baru",
+                  "price": 101000,
+                  "thumbnail": "https://sdnnwvwdefoxcpdwbmra.supabase.co/storage/v1/object/public/bwa-sayur/products/lipstick_1754983982.png",
+                  "is_popular": true,
+                  "category": {
+                      "id": 3,
+                      "name": "Cosmetics",
+                      "tagline": "",
+                      "photo": "https://sdnnwvwdefoxcpdwbmra.supabase.co/storage/v1/object/public/bwa-sayur/categories/Makeup-black_1754496146.svg",
+                      "count_product": 0
+                  }
+              },
+              "message": "Product retrieved successfully"
+          }

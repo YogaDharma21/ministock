@@ -1,0 +1,53 @@
+info:
+  name: Upload
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{base_url}}/api/v1/upload-warehouse"
+  body:
+    type: multipart-form
+    data:
+      - name: image
+        type: file
+        value:
+          - /Users/humamalamin/Desktop/Screenshot 2024-12-16 at 21.31.22.png
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/upload-warehouse"
+      method: POST
+      body:
+        type: multipart-form
+        data:
+          - name: image
+            type: file
+            value: []
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "url": "https://sdnnwvwdefoxcpdwbmra.supabase.co/storage/v1/object/public/bwa-sayur/warehouses/photos-4_1753782101.png",
+                  "path": "warehouses/photos-4_1753782101.png",
+                  "filename": "photos-4_1753782101.png"
+              },
+              "message": "Photo uploaded successfully"
+          }

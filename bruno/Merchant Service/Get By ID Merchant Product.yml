@@ -1,0 +1,59 @@
+info:
+  name: Get By ID Merchant Product
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{base_url}}/api/v1/merchant-products/:id"
+  params:
+    - name: id
+      value: "1"
+      type: path
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/merchant-products/:id"
+      method: GET
+      params:
+        - name: id
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "id": 1,
+                  "merchant_id": 1,
+                  "product_id": 1,
+                  "product_name": "Product 1",
+                  "product_about": "Ini adalah product pertama",
+                  "product_photo": "https://placehold.co/400",
+                  "product_price": 10000,
+                  "product_category": "Cosmetics",
+                  "product_category_photo": "https://placehold.co/600x400",
+                  "stock": 50,
+                  "warehouse_id": 1,
+                  "warehouse_name": "warehouse 1",
+                  "warehouse_photo": "https://placehold.co.id/400x500",
+                  "warehouse_phone": "09192189121"
+              },
+              "message": "Success get merchant product"
+          }

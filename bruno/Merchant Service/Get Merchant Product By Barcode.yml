@@ -1,0 +1,65 @@
+info:
+  name: Get Merchant Product By Barcode
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{base_url}}/api/v1/merchant-products/barcode/:barcode?merchant_id=1"
+  params:
+    - name: merchant_id
+      value: "1"
+      type: query
+    - name: barcode
+      value: 12312121i
+      type: path
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/merchant-products/barcode/:barcode?merchant_id=2"
+      method: GET
+      params:
+        - name: merchant_id
+          value: "2"
+          type: query
+        - name: barcode
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "id": 2,
+                  "merchant_id": 2,
+                  "product_id": 4,
+                  "product_name": "Lipstick",
+                  "product_about": "Ini adalah product baru",
+                  "product_photo": "https://sdnnwvwdefoxcpdwbmra.supabase.co/storage/v1/object/public/bwa-sayur/products/lipstick_1754983982.png",
+                  "product_price": 101000,
+                  "product_category": "Cosmetics",
+                  "product_category_photo": "https://sdnnwvwdefoxcpdwbmra.supabase.co/storage/v1/object/public/bwa-sayur/categories/Makeup-black_1754496146.svg",
+                  "stock": 90,
+                  "warehouse_id": 3,
+                  "warehouse_name": "Warehouse Cijantung",
+                  "warehouse_photo": "https://sdnnwvwdefoxcpdwbmra.supabase.co/storage/v1/object/public/bwa-sayur/warehouses/warehouse-5_1754618096.png",
+                  "warehouse_phone": "0219791281"
+              },
+              "message": "Success get merchant product by barcode"
+          }

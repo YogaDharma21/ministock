@@ -1,0 +1,54 @@
+info:
+  name: Get All
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/api/v1/categories"
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/categories"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "categories": [
+                      {
+                          "id": 1,
+                          "name": "Cosmetics",
+                          "tagline": "cosmetics",
+                          "photo": "https://placehold.co/600x400",
+                          "count_product": 2
+                      }
+                  ],
+                  "pagination": {
+                      "current_page": 1,
+                      "total_pages": 1,
+                      "total_records": 1,
+                      "limit": 10,
+                      "has_next": false,
+                      "has_prev": false
+                  }
+              },
+              "message": "Categories retrieved successfully"
+          }

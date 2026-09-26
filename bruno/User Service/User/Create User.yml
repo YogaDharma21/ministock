@@ -1,0 +1,62 @@
+info:
+  name: Create User
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_url}}/api/v1/users"
+  body:
+    type: json
+    data: |-
+      {
+          "name": "ayu 1",
+          "email": "ayu3@mail.com",
+          "phone": "0819919121",
+          "photo": "https://alsaoasla.com",
+          "password": "qwerty12345"
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Success
+    request:
+      url: "{{base_url}}/api/v1/users"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "name": "manager 2",
+              "email": "manager2@mail.com",
+              "phone": "0219919121",
+              "photo": "https://alsaoasla.com",
+              "password": "qwerty12345"
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+              "data": {
+                  "email": "manager2@mail.com",
+                  "name": "manager 2"
+              },
+              "message": "User created successfully"
+          }

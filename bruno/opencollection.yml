@@ -1,0 +1,17 @@
+opencollection: 1.0.0
+
+info:
+  name: BWA Warehouse
+
+request:
+  variables:
+    - name: base_url
+      value: http://localhost:8080
+    - name: access_token
+      value: ""
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
