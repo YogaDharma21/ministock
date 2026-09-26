@@ -70,14 +70,16 @@ Project menggunakan color scheme dari Monday.com:
 
 ## 🚀 Cara Menjalankan
 
+> Project ini menggunakan **pnpm** sebagai package manager. Pastikan pnpm sudah terinstall (`corepack enable pnpm` atau `npm install -g pnpm`).
+
 1. **Install dependencies:**
    ```bash
-   npm install
+   pnpm install
    ```
 
 2. **Jalankan development server:**
    ```bash
-   npm run dev
+   pnpm dev
    ```
 
 3. **Buka browser dan akses:**
@@ -89,7 +91,7 @@ Project menggunakan color scheme dari Monday.com:
 
 4. **Build untuk production:**
    ```bash
-   npm run build
+   pnpm build
    ```
 
 ## 📱 Responsive Design
