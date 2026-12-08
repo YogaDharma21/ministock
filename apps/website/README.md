@@ -1,6 +1,6 @@
-# Warehouse Management System - Vue.js 3
+# MiniStock - Vue.js 3
 
-Konversi project warehouse management dari HTML/CSS ke Vue.js 3 dengan desain yang sama persis dengan project asli.
+Aplikasi web MiniStock berbasis Vue.js 3 untuk manajemen inventaris, gudang, dan merchant.
 
 ## 🚀 Fitur yang Tersedia
 
