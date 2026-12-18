@@ -1,9 +1,9 @@
-# Architecture Documentation
+# MiniStock Architecture Documentation
 
 ## Project Structure
 
 ```
-starter-kit/
+ministock/
 ├── apps/           # Individual projects (web, mobile, desktop, backend, cli)
 ├── docker/         # Docker configurations
 ├── docs/           # Documentation

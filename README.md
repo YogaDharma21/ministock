@@ -1,24 +1,16 @@
-# Starter Kit
+# MiniStock
 
-A **polyglot monorepo** template for managing multiple independent projects in various languages and frameworks.
-
-## Philosophy
-
-- **No shared code** - Each app is completely independent
-- **Each app lives alone** - Self-contained with own dependencies, build system, and configuration
-- **Language agnostic** - Use any framework or language per app
+MiniStock is a polyglot monorepo for inventory, warehouse, and merchant management microservices and web application.
 
 ## Project Structure
 
 ```
-apps/           # All projects (web, mobile, desktop, backend, cli)
-├── web/        # Frontend applications
-├── mobile/     # Mobile applications
-├── desktop/    # Desktop applications
-├── backend/    # Backend services
-└── cli/        # Command-line tools
+apps/
+├── backend/    # Go microservices (api-gateway, user, product, warehouse, merchant, transaction, notification)
+└── website/    # Vue.js 3 web frontend (ministock-vue)
 
-docker/         # Docker configurations
+bruno/          # Bruno API collection
+docker/         # Root Docker configurations
 docs/           # Architecture documentation
 scripts/        # Utility scripts
 .github/        # CI/CD workflows
@@ -28,33 +20,22 @@ scripts/        # Utility scripts
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (for JS/TS projects)
+- [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/) (for `apps/website`)
 - [Docker](https://www.docker.com/) (for containerization)
-- [Python](https://www.python.org/) (for Python projects)
-- [Go](https://go.dev/) (for Go projects)
-- [Rust](https://www.rust-lang.org/) (for Rust projects)
+- [Go](https://go.dev/) (for `apps/backend` services)
 
-### Creating a New App
-
-1. Navigate to the appropriate folder under `apps/`
-2. Initialize your project:
+### Running Backend Infrastructure
 
 ```bash
-# Example: Creating a new web app
-cd apps/web
-npm create vite@latest my-app -- --template react
+docker-compose -f apps/backend/docker-compose.yml up -d
 ```
 
-3. Update the CI workflow in `.github/workflows/ci.yml` if needed
-
-### Running with Docker
+### Running Frontend
 
 ```bash
-# Start all services
-docker-compose -f docker/docker-compose.yml up
-
-# Start specific service
-docker-compose -f docker/docker-compose.yml up web
+cd apps/website
+pnpm install
+pnpm dev
 ```
 
 ## CI/CD
@@ -62,7 +43,6 @@ docker-compose -f docker/docker-compose.yml up web
 This repository uses GitHub Actions with path-based filtering:
 - Changes to `apps/web/**` trigger web app builds
 - Changes to `apps/backend/**` trigger backend builds
-- Each app category has its own job
 
 ## License
 

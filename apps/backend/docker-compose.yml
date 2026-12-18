@@ -7,7 +7,7 @@ services:
         environment:
             POSTGRES_USER: postgres
             POSTGRES_PASSWORD: lokal
-            POSTGRES_DB: warehouse_user_db
+            POSTGRES_DB: ministock_user_db
         restart: unless-stopped
         ports:
             - "5432:5432"
@@ -25,7 +25,7 @@ services:
         environment:
             POSTGRES_USER: postgres
             POSTGRES_PASSWORD: lokal
-            POSTGRES_DB: warehouse_product_db
+            POSTGRES_DB: ministock_product_db
         restart: unless-stopped
         ports:
             - "5433:5432"
@@ -43,7 +43,7 @@ services:
         environment:
             POSTGRES_USER: postgres
             POSTGRES_PASSWORD: lokal
-            POSTGRES_DB: warehouse_transaction_db
+            POSTGRES_DB: ministock_transaction_db
         restart: unless-stopped
         ports:
             - "5434:5432"
@@ -61,7 +61,7 @@ services:
         environment:
             POSTGRES_USER: postgres
             POSTGRES_PASSWORD: lokal
-            POSTGRES_DB: warehouse_merchant_db
+            POSTGRES_DB: ministock_merchant_db
         restart: unless-stopped
         ports:
             - "5435:5432"
@@ -79,7 +79,7 @@ services:
         environment:
             POSTGRES_USER: postgres
             POSTGRES_PASSWORD: lokal
-            POSTGRES_DB: warehouse_notification_db
+            POSTGRES_DB: ministock_notification_db
         restart: unless-stopped
         ports:
             - "5436:5432"
@@ -97,7 +97,7 @@ services:
         environment:
             POSTGRES_USER: postgres
             POSTGRES_PASSWORD: lokal
-            POSTGRES_DB: warehouse_warehouse_db
+            POSTGRES_DB: ministock_warehouse_db
         restart: unless-stopped
         ports:
             - "5437:5432"
@@ -111,7 +111,7 @@ services:
 
     redis:
         image: redis:latest
-        container_name: warehouse_redis
+        container_name: ministock_redis
         restart: unless-stopped
         ports:
             - "6379:6379"
@@ -123,7 +123,7 @@ services:
 
     rabbitmq:
         image: rabbitmq:3-management
-        container_name: warehouse_rabbitmq
+        container_name: ministock_rabbitmq
         restart: unless-stopped
         environment:
             RABBITMQ_DEFAULT_USER: guest
@@ -283,7 +283,7 @@ services:
     #     build:
     #         context: ./api-gateway
     #         dockerfile: Dockerfile
-    #     container_name: warehouse_api_gateway
+    #     container_name: ministock_api_gateway
     #     env_file:
     #         - ./api-gateway/.env
     #     ports:
